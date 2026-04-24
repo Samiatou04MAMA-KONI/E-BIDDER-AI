@@ -1,23 +1,43 @@
-import logo from './logo.svg';
+import React from 'react';
 import './App.css';
+
+// Import des composants de layout
+import Header from './components/layout/Header';
+import Footer from './components/layout/Footer';
+
+// Import des sections
+import Hero from './components/sections/Hero';
+import Features from './components/sections/Features';
+import TargetAudience from './components/sections/TargetAudience';
+import Vision from './components/sections/Vision';
+import CTA from './components/sections/CTA';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {/* Header - Navigation */}
+      <Header />
+      
+      {/* Main Content */}
+      <main>
+        {/* Section Hero - Accueil */}
+        <Hero />
+        
+        {/* Section Features - Solutions */}
+        <Features />
+        
+        {/* Section Target Audience - Publics cibles */}
+        <TargetAudience />
+        
+        {/* Section Vision - Vision à moyen et long terme */}
+        <Vision />
+        
+        {/* Section CTA - Appel à l'action */}
+        <CTA />
+      </main>
+      
+      {/* Footer - Pied de page */}
+      <Footer />
     </div>
   );
 }

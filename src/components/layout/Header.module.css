@@ -1,0 +1,313 @@
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--primary-blue);
+    /* Bleu nuit #010C52 */
+    padding: var(--spacing-md) 0;
+    z-index: var(--z-header);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Conteneur de navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Style des liens de navigation desktop */
+.navLinks a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    position: relative;
+    padding: var(--spacing-xs) 0;
+    white-space: nowrap;
+}
+
+/* Effet au survol */
+.navLinks a:hover {
+    color: var(--primary-purple);
+    /* texte violet */
+    transform: translateY(-2px);
+    /* léger décalage vers le haut */
+}
+
+/* Soulignement animé (plus épais et en dégradé) */
+.navLinks a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    /* plus épais */
+    background: var(--gradient-primary);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.navLinks a:hover::after {
+    width: 100%;
+}
+
+/* Logo */
+.logo {
+    flex-shrink: 0;
+    /* Empêche le logo de rétrécir */
+}
+
+.logo a {
+    text-decoration: none;
+}
+
+.logo h2 {
+    color: var(--white);
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Style de l'image du logo */
+.logo img {
+    max-height: 70px;
+    /* Ajustez selon la hauteur souhaitée */
+    width: auto;
+    /* Maintient les proportions */
+    display: block;
+    /* Évite un espace blanc sous l'image */
+    object-fit: contain;
+    /* Évite la déformation si l'image est plus large */
+}
+
+/* Optionnel : ajustement pour mobile */
+@media (max-width: 768px) {
+    .logo img {
+        max-height: 40px;
+        /* Légèrement plus petit sur mobile */
+    }
+}
+
+/* Navigation desktop - centrée */
+.navLinks {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-lg);
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    /* Prend l'espace disponible */
+    justify-content: center;
+    /* Centre les liens */
+}
+
+.navLinks li {
+    margin: 0;
+    padding: 0;
+}
+
+.navLinks a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: opacity var(--transition-fast);
+    position: relative;
+    padding: var(--spacing-xs) 0;
+    white-space: nowrap;
+    /* Empêche la coupure des mots */
+}
+
+.navLinks a:hover {
+    opacity: 0.9;
+}
+
+/* Soulignement animé des liens */
+.navLinks a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--gradient-primary);
+    /* Dégradé violet → bleu */
+    transition: width var(--transition-normal);
+}
+
+.navLinks a:hover::after {
+    width: 100%;
+}
+
+/* Bouton de démo desktop */
+.desktopButtons {
+    flex-shrink: 0;
+    /* Empêche le bouton de rétrécir */
+    margin-left: auto;
+    /* Pousse le bouton à droite */
+}
+
+.demoButton {
+    background-color: var(--gradient-primary);
+    /* Dégradé violet → bleu */
+    color: var(--white) !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    border: 2px solid transparent;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+.demoButton:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    background-color: transparent;
+    color: var(--primary-purple) !important;
+    /* Violet */
+    border-color: var(--primary-purple);
+    /* Violet */
+}
+
+/* Menu toggle (hamburger) - caché sur desktop */
+.menuToggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.menuToggle span {
+    width: 30px;
+    height: 3px;
+    background: var(--white);
+    transition: all var(--transition-fast);
+    border-radius: 10px;
+}
+
+.menuToggle.open span:first-child {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menuToggle.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menuToggle.open span:last-child {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Menu mobile */
+.mobileMenu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--primary-blue);
+    /* Bleu nuit #010C52 */
+    padding: var(--spacing-xxl) var(--spacing-lg);
+    transform: translateX(100%);
+    transition: transform var(--transition-normal);
+    z-index: var(--z-dropdown);
+}
+
+.mobileMenu.open {
+    transform: translateX(0);
+}
+
+.mobileNavLinks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    text-align: center;
+}
+
+.mobileNavLinks a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 500;
+    padding: var(--spacing-sm);
+    display: block;
+    transition: opacity var(--transition-fast);
+}
+
+.mobileNavLinks a:hover {
+    opacity: 0.8;
+}
+
+.mobileDemoButton {
+    background: var(--gradient-primary);
+    /* Dégradé violet → bleu */
+    color: var(--white) !important;
+    border-radius: var(--border-radius);
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-lg) !important;
+    display: inline-block !important;
+    width: auto !important;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 200px;
+}
+
+/* Media Queries pour mobile */
+@media (max-width: 768px) {
+
+    .navLinks,
+    .desktopButtons {
+        display: none;
+    }
+
+    .menuToggle {
+        display: flex;
+    }
+
+    .mobileMenu {
+        display: block;
+    }
+
+    .logo h2 {
+        font-size: 1.25rem;
+    }
+
+    .header {
+        padding: var(--spacing-sm) 0;
+    }
+
+    /* Sur mobile, le logo et le hamburger sont alignés */
+    .nav {
+        justify-content: space-between;
+    }
+}
+
+/* Pour les très petits écrans */
+@media (max-width: 480px) {
+    .mobileNavLinks a {
+        font-size: 1.1rem;
+    }
+
+    .mobileDemoButton {
+        max-width: 180px;
+        font-size: 1rem;
+    }
+}

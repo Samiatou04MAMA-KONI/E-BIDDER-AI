@@ -1,6 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
+import './styles/variables.css';  // Ajout des variables CSS
+import './styles/global.css';       // Ajout des styles globaux
+import './styles/animations.css';   // Ajout des animations (à créer)
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
